@@ -1,0 +1,12 @@
+GRAMSURAKSHA - final package (Arduino Uno R3 + HC-05 + your own AI key)
+
+1) Just the website: open gramsuraksha.html. Under "GRAMSURAKSHA AI" paste your API key
+   (Groq GPT OSS 120B, Claude, OpenAI, or your own API) and press "Use in this browser".
+2) Full system (saves keys on the server, stores readings):
+     cd gs_backend
+     $env:GS_ADMIN_TOKEN="a-long-random-string"        (PowerShell)
+     python gs_stdlib_server.py 8000                    then open http://localhost:8000
+   Or add a key from the command line:  python gs_ai_keys.py add groq
+3) Arduino Uno: gs_backend/arduino_uno_gramsuraksha/arduino_uno_gramsuraksha.ino
+   then python gs_bt_bridge.py --port COM5 --device uno-tank-1 --token TOKEN   (README_GS.md section 10)
+optional_esp32/ is NOT used with your Uno.

@@ -1,0 +1,12 @@
+FIXES in this version
+API key panel (gramsuraksha.html / static/index.html)
+ - A key pasted in the browser now wins over a key saved on the server (before, chat silently used the server key while "Test" used the browser key).
+ - Streaming parser accepts CRLF line endings; newer OpenAI models get max_completion_tokens; chat can no longer get stuck on "Thinking".
+Backend
+ - gs_alerts: a warning that becomes critical now sends immediately (was suppressed for 30 min).
+ - gs_stdlib_server: non-object JSON -> 400, bad ?limit -> 422, static path-prefix escape closed, /api/alerts/test added, startup shows saved AI key.
+ - gs_api (FastAPI): Python 3.9-safe types, bad JSON -> 400.
+ - gs_core.legacy_import: imported device now gets last_seen / shows online.
+Arduino Uno sketch
+ - Median of 5 ultrasonic pings, first reading sent immediately, MQ-7 sent as null for the 60 s warm-up, no "-0.0", optional DEBUG_RAW calibration prints.
+Not run here: FastAPI (not installable), a real board, real Groq/Anthropic/OpenAI calls.
